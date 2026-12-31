@@ -1,0 +1,7 @@
+{
+  "name": "@auric/web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "React shell that composes the engine, world, runtime and editor."
+}

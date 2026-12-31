@@ -1,0 +1,13 @@
+{
+  "name": "@auric/runtime",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Player, quests, combat, NPC AI and dialogue.",
+  "main": "src/index.ts",
+  "dependencies": {
+    "@auric/engine": "*",
+    "@auric/world": "*",
+    "three": "^0.180"
+  }
+}

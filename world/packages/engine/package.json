@@ -1,0 +1,12 @@
+{
+  "name": "@auric/engine",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Loop, ECS, renderer, physics, input, audio and materials.",
+  "main": "src/index.ts",
+  "dependencies": {
+    "@auric/shared": "*",
+    "three": "^0.180"
+  }
+}

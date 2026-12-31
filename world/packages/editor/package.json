@@ -1,0 +1,13 @@
+{
+  "name": "@auric/editor",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Gizmos, brushes, history, validation and thumbnails.",
+  "main": "src/index.ts",
+  "dependencies": {
+    "@auric/engine": "*",
+    "@auric/world": "*",
+    "three": "^0.180"
+  }
+}

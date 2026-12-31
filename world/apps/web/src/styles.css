@@ -1,0 +1,262 @@
+/**
+ * @purpose Design system: dark marble, gold leaf, glass panels and display typography.
+ */
+@import "@fontsource/cinzel/latin-500.css";
+@import "@fontsource/cinzel/latin-700.css";
+@import "@fontsource/cormorant-garamond/latin-500.css";
+@import "@fontsource/cormorant-garamond/latin-500-italic.css";
+@import "@fontsource/cormorant-garamond/latin-700.css";
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cinzel", "Trajan Pro", Georgia, serif;
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --color-gold: #e2b75a;
+  --color-gold-bright: #ffe3a1;
+  --color-ink: #0c0b12;
+  --color-parch: #f3ead7;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #0c0b12;
+  color: var(--color-parch);
+  font-family: var(--font-serif);
+  font-size: 16px;
+}
+
+canvas {
+  touch-action: none;
+}
+
+@layer components {
+.panel {
+  background:
+    radial-gradient(120% 80% at 10% 0%, rgba(255, 236, 190, 0.07), transparent 55%),
+    linear-gradient(115deg, transparent 42%, rgba(255, 255, 255, 0.035) 43%, transparent 46%),
+    linear-gradient(72deg, transparent 63%, rgba(255, 255, 255, 0.025) 64%, transparent 66%),
+    linear-gradient(180deg, rgba(27, 24, 37, 0.86), rgba(12, 11, 18, 0.88));
+  border: 1px solid rgba(226, 183, 90, 0.34);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 230, 170, 0.12);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-radius: 10px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-height: 2rem;
+  padding: 0.3rem 0.75rem;
+  border-radius: 7px;
+  border: 1px solid rgba(226, 183, 90, 0.3);
+  background: rgba(255, 244, 214, 0.05);
+  color: var(--color-parch);
+  font-family: var(--font-serif);
+  font-weight: 700;
+  line-height: 1.1;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 0.15s, background 0.2s, border-color 0.2s, box-shadow 0.2s;
+}
+.btn:hover:not(:disabled) {
+  background: rgba(226, 183, 90, 0.17);
+  border-color: rgba(255, 222, 150, 0.7);
+  transform: translateY(-1px);
+}
+.btn:active:not(:disabled) {
+  transform: translateY(0);
+}
+.btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.btn:focus-visible,
+.field:focus-visible {
+  outline: 2px solid var(--color-gold-bright);
+  outline-offset: 1px;
+}
+.btn.on {
+  background: linear-gradient(180deg, rgba(226, 183, 90, 0.4), rgba(150, 108, 36, 0.35));
+  border-color: #ffdc8e;
+  color: #fff6dc;
+}
+.btn-gold {
+  background: linear-gradient(180deg, #ffe3a1, #d6a241 55%, #a9761f);
+  color: #241703;
+  border-color: #fff0c2;
+  box-shadow: 0 6px 24px rgba(226, 170, 60, 0.35);
+  font-family: var(--font-display);
+  letter-spacing: 0.06em;
+}
+.btn-gold:hover:not(:disabled) {
+  background: linear-gradient(180deg, #fff0c4, #e6b552 55%, #b98426);
+  box-shadow: 0 8px 34px rgba(255, 196, 80, 0.55);
+}
+
+.field {
+  width: 100%;
+  min-width: 0;
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(226, 183, 90, 0.25);
+  border-radius: 6px;
+  color: var(--color-parch);
+  padding: 0.25rem 0.5rem;
+  font-family: ui-sans-serif, system-ui, sans-serif;
+  font-size: 12.5px;
+}
+}
+
+select.field option {
+  background: #17141f;
+}
+
+input[type="range"] {
+  accent-color: var(--color-gold);
+  width: 100%;
+}
+input[type="checkbox"] {
+  accent-color: var(--color-gold);
+}
+
+.eyebrow {
+  font-family: var(--font-display);
+  font-size: 10.5px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-gold);
+}
+
+.kbd {
+  display: inline-block;
+  min-width: 1.6em;
+  padding: 0 0.4em;
+  border: 1px solid rgba(226, 183, 90, 0.45);
+  border-bottom-width: 2px;
+  border-radius: 4px;
+  text-align: center;
+  font-family: ui-monospace, monospace;
+  font-size: 11px;
+  color: var(--color-gold-bright);
+}
+
+.scroll {
+  overflow: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(226, 183, 90, 0.35) transparent;
+}
+
+.gold-text {
+  background: linear-gradient(180deg, #fff6d8 10%, #f0c566 55%, #b7822a 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 3px 12px rgba(30, 12, 0, 0.75));
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.rise {
+  animation: rise 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@keyframes area {
+  0% {
+    opacity: 0;
+    letter-spacing: 0.02em;
+  }
+  15%,
+  75% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    letter-spacing: 0.14em;
+  }
+}
+.area-banner {
+  animation: area 4.4s ease both;
+}
+
+@keyframes pulse-gold {
+  50% {
+    box-shadow: 0 0 0 6px rgba(255, 210, 110, 0.12);
+  }
+}
+.pulse-gold {
+  animation: pulse-gold 1.8s ease-in-out infinite;
+}
+
+.vignette {
+  pointer-events: none;
+  background: radial-gradient(ellipse at 50% 45%, transparent 55%, rgba(8, 4, 12, 0.5) 100%);
+}
+
+.md h1 {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  color: var(--color-gold-bright);
+  margin: 0 0 0.6rem;
+}
+.md h2 {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  color: var(--color-gold);
+  margin: 1.4rem 0 0.4rem;
+}
+.md h3 {
+  font-weight: 700;
+  font-size: 1.1rem;
+  margin: 1rem 0 0.3rem;
+}
+.md p,
+.md li {
+  line-height: 1.5;
+  font-size: 1.05rem;
+  color: rgba(243, 234, 215, 0.9);
+}
+.md ul {
+  list-style: disc;
+  padding-left: 1.3rem;
+  margin: 0.3rem 0;
+}
+.md pre {
+  background: rgba(0, 0, 0, 0.45);
+  border: 1px solid rgba(226, 183, 90, 0.18);
+  border-radius: 8px;
+  padding: 0.75rem;
+  overflow: auto;
+  font-size: 12px;
+  margin: 0.5rem 0;
+}
+.md code {
+  font-family: ui-monospace, monospace;
+  font-size: 0.82em;
+  color: #ffdf9a;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rise,
+  .area-banner,
+  .pulse-gold {
+    animation-duration: 0.01s;
+    animation-iteration-count: 1;
+  }
+  .area-banner {
+    animation: none;
+  }
+}

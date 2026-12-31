@@ -1,0 +1,13 @@
+{
+  "name": "@auric/world",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Terrain, biomes, town, ruins, road, vegetation and prefabs.",
+  "main": "src/index.ts",
+  "dependencies": {
+    "@auric/engine": "*",
+    "@auric/shared": "*",
+    "three": "^0.180"
+  }
+}

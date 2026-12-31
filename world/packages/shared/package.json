@@ -1,0 +1,11 @@
+{
+  "name": "@auric/shared",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Types, scene schema, serialization and seeded randomness.",
+  "main": "src/index.ts",
+  "dependencies": {
+    "fflate": "^0.8"
+  }
+}
